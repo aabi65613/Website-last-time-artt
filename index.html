@@ -170,6 +170,12 @@
     #gallery { overflow-x: clip; }
     .scroll-slide-left, .scroll-slide-right { will-change: transform, opacity; transition: transform 0.08s linear, opacity 0.08s linear; }
     
+    #jellyBio .wave-line {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.14s linear, transform 0.18s linear;
+      will-change: opacity, transform;
+    }
     .modal-backdrop {
       background: rgba(14, 18, 22, 0.93);
       backdrop-filter: blur(8px);
@@ -375,11 +381,10 @@
 
             <!-- Interactive Jelly Wave Bio Container -->
             <div class="lg:col-span-7 text-ink/90 text-[15px] sm:text-base font-medium" id="jellyBio">
-              <p class="wave-line">Joydev Bala was born in West Bengal, India, and completed his B.V.A. from the Indian College of Arts &amp; Draftsmanship, Kolkata, under Rabindra Bharati University in 2000.</p>
-              <p class="wave-line">His solo exhibitions have been held at Taj Bengal Hotel, Kolkata (2009, 2012, 2017, 2018, 2024), Habitat Centre, Delhi (2019, 2023), City Taj, Kolkata (2023), Novotel Hotel, Kolkata (2023), Academy of Fine Arts, Kolkata (2008, 2010, 2012, 2016), The Hotel Hindustan International (2011, 2013, 2019), ITC Sonar Bangla (2015, 2016), Hotel Gateway (2015), and Emami in association with Kolkata South City Mall (2011).</p>
-              <p class="wave-line">From 1997 to 2026, he has participated in group exhibitions at venues including Nehru Centre, Mumbai (2026), Lalit Kala Akademi, Kolkata (2026) and Delhi (2012, 2015), Habitat Centre, New Delhi (2026), Jehangir Art Gallery, Mumbai (2025), Kalaa Spandan Art Fair, Mumbai (2024), Paris, France (2024), Dhaka, Bangladesh (2016, 2019, 2022), as well as galleries across Bangalore, Hyderabad, and Jaipur.</p>
-              <p class="wave-line">His art workshops span 2000 to 2026, including Lalit Kala Akademi, Kolkata (2025, 2026), Indian Navy, Kolkata (2024), Victoria Memorial, Kolkata (2023), Kala Kumbha at the National Gallery of Modern Art, Bhubaneswar (2021), and Chikmagalur National Art Camp, Bengaluru (2020).</p>
-              <p class="wave-line">His works are held in collections in Kolkata, Hyderabad, Delhi, Mumbai, Singapore, America / U.S.A., Dubai, Israel, Bangladesh, and others. His studio is at Balaka Abasan, A/14/3-8, Rajarhat New Town, Kolkata-700156, W.B. (India), and his residence is at Kamarthuba (W), P.O. + P.S. Habra, North 24 Parganas, Pin-743263.</p>
+              <p class="wave-line">Born in West Bengal, India, Joydev Bala earned his B.V.A. from Rabindra Bharati University in 2000.</p>
+              <p class="wave-line">Across 25+ years, his resume spans 21 solo showings, 65+ group exhibitions, and 19+ workshops from 1997 to 2026.</p>
+              <p class="wave-line">Exhibited internationally in Paris and Dhaka, his works are collected across 6+ countries—including India, the U.S.A., Singapore, Dubai, Israel, and Bangladesh.</p>
+              <p class="wave-line">Today he paints from his studio in Rajarhat New Town, Kolkata.</p>
 
               <div class="pt-4 mt-4 border-t-2 border-ink/15 flex flex-wrap items-center justify-between gap-4">
                 <div>
@@ -1046,7 +1051,37 @@
         });
       });
 
-      /* Scroll-linked entrance for Gallery Collection header */ const gLeft = document.getElementById('galleryHeaderLeft'); const gRight = document.getElementById('galleryCountBadge'); let gTicking = false; function updateGalleryScrollAnim() { gTicking = false; const gallerySection = document.getElementById('gallery'); if (!gallerySection || !gLeft) return; const rect = gallerySection.getBoundingClientRect(); const vh = window.innerHeight || document.documentElement.clientHeight; const raw = (vh * 0.95 - rect.top) / (vh * 0.53); const p = Math.max(0, Math.min(1, raw)); const eased = 1 - Math.pow(1 - p, 3); gLeft.style.opacity = String(eased); gLeft.style.transform = `translate3d(${(1 - eased) * -120}px, 0, 0)`; if (gRight) { gRight.style.opacity = String(eased); gRight.style.transform = `translate3d(${(1 - eased) * 70}px, 0, 0)`; } } window.addEventListener('scroll', () => { if (!gTicking) { gTicking = true; requestAnimationFrame(updateGalleryScrollAnim); } }, { passive: true }); window.addEventListener('resize', updateGalleryScrollAnim, { passive: true }); updateGalleryScrollAnim(); if (window.lucide) lucide.createIcons();
+      /* Scroll-linked entrance for Gallery Collection header */ const gLeft = document.getElementById('galleryHeaderLeft'); const gRight = document.getElementById('galleryCountBadge'); let gTicking = false; function updateGalleryScrollAnim() { gTicking = false; const gallerySection = document.getElementById('gallery'); if (!gallerySection || !gLeft) return; const rect = gallerySection.getBoundingClientRect(); const vh = window.innerHeight || document.documentElement.clientHeight; const raw = (vh * 0.95 - rect.top) / (vh * 0.53); const p = Math.max(0, Math.min(1, raw)); const eased = 1 - Math.pow(1 - p, 3); gLeft.style.opacity = String(eased); gLeft.style.transform = `translate3d(${(1 - eased) * -120}px, 0, 0)`; if (gRight) { gRight.style.opacity = String(eased); gRight.style.transform = `translate3d(${(1 - eased) * 70}px, 0, 0)`; } } window.addEventListener('scroll', () => { if (!gTicking) { gTicking = true; requestAnimationFrame(updateGalleryScrollAnim); } }, { passive: true }); window.addEventListener('resize', updateGalleryScrollAnim, { passive: true }); updateGalleryScrollAnim();
+      // Line-by-line scroll-linked opacity fade for Bio section ONLY
+      const bioLines = Array.from(document.querySelectorAll('#jellyBio .wave-line'));
+      let bTicking = false;
+      function updateBioLineFade() {
+        bTicking = false;
+        const bioSection = document.getElementById('about');
+        if (!bioSection || !bioLines.length) return;
+        const rect = bioSection.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        // 0 when #about enters bottom 92% of viewport, 1 when #about top reaches 18% of viewport
+        const total = Math.max(0, Math.min(1, (vh * 0.92 - rect.top) / (vh * 0.74)));
+        const n = bioLines.length;
+        const span = 1 / n;
+        bioLines.forEach((line, idx) => {
+          const start = idx * span * 0.75;
+          const local = Math.max(0, Math.min(1, (total - start) / (span * 0.85)));
+          const eased = 1 - Math.pow(1 - local, 2);
+          line.style.opacity = String(eased);
+          line.style.transform = `translateY(${(1 - eased) * 14}px)`;
+        });
+      }
+      window.addEventListener('scroll', () => {
+        if (!bTicking) {
+          bTicking = true;
+          requestAnimationFrame(updateBioLineFade);
+        }
+      }, { passive: true });
+      window.addEventListener('resize', updateBioLineFade, { passive: true });
+      updateBioLineFade();
+      if (window.lucide) lucide.createIcons();
 
       // Mobile menu
       const mobileMenuBtn = document.getElementById('mobileMenuBtn');
