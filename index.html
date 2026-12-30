@@ -142,6 +142,32 @@
       border-bottom: 2px solid var(--ink);
     }
 
+    .oxygen-quote {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1.35rem;
+      border-radius: 1rem;
+      background: rgba(250, 243, 230, 0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 2px solid var(--palette-accent, #D99B26);
+      border-left-width: 6px;
+      box-shadow: 4px 4px 0px rgba(26, 22, 20, 0.75);
+      transition: border-color 0.35s ease, box-shadow 0.3s ease, transform 0.25s ease;
+    }
+    .oxygen-quote:hover { transform: translateY(-2px); box-shadow: 6px 6px 0px rgba(26, 22, 20, 0.85); }
+    .palette-swatch { cursor: pointer; transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease; position: relative; }
+    .palette-swatch:hover { transform: scale(1.25); }
+    .palette-swatch.is-selected { transform: scale(1.28); box-shadow: 0 0 0 3px #1A1614, 0 0 0 5px #FAF3E6, 0 0 16px rgba(255, 255, 255, 0.45); }
+    #heroArtGalleryTitle { color: var(--palette-accent, #D99B26); transition: color 0.35s ease, text-shadow 0.35s ease; }
+    .stat-card { cursor: pointer; user-select: none; transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease; }
+    .stat-card:hover { transform: translateY(-6px) scale(1.045); background-color: rgba(250, 243, 230, 0.2); border-color: var(--palette-accent, #D99B26); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28); }
+    .stat-card.is-popped { animation: statPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes statPop { 0% { transform: scale(1); } 40% { transform: translateY(-10px) scale(1.1); } 72% { transform: translateY(-2px) scale(0.98); } 100% { transform: translateY(-6px) scale(1.045); } }
+    .stat-card .stat-num { color: var(--palette-accent, #D99B26); transition: color 0.35s ease; }
+
     .modal-backdrop {
       background: rgba(14, 18, 22, 0.93);
       backdrop-filter: blur(8px);
@@ -215,12 +241,17 @@
 
             <h1 class="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight drop-shadow-[0_3px_0_rgba(26,22,20,0.65)]">
               Joydev Bala
-              <span class="block text-ochre italic font-semibold text-3xl sm:text-4xl lg:text-5xl mt-1">Art Gallery</span>
+              <span id="heroArtGalleryTitle" class="block italic font-semibold text-3xl sm:text-4xl lg:text-5xl mt-1">Art Gallery</span>
             </h1>
 
-            <p class="font-serif-display italic text-lg sm:text-xl text-parchment/95 max-w-xl mx-auto lg:mx-0">
-              “Artwork is my survival oxygen.”
-            </p>
+            <div class="flex justify-center lg:justify-start">
+              <div class="oxygen-quote">
+                <i data-lucide="feather" class="w-5 h-5 shrink-0" style="color: var(--palette-accent, #D99B26);"></i>
+                <p class="font-serif-display italic text-lg sm:text-xl text-parchment font-medium">
+                  “Artwork is my survival oxygen.”
+                </p>
+              </div>
+            </div>
 
             <p class="text-sm sm:text-base text-parchment/85 max-w-xl mx-auto lg:mx-0 leading-relaxed">
               Bold outlines, split-tone faces, birds, lotus blossoms, and vivid acrylic washes celebrating nature, human bonding, divine energy, and Kolkata’s artistic soul since 2000.
@@ -229,11 +260,12 @@
             <!-- Color Palette Swatches directly from Joydev Bala's canvases -->
             <div class="flex items-center justify-center lg:justify-start gap-2 pt-1" title="Signature palette from the paintings">
               <span class="text-[11px] uppercase tracking-widest text-parchment/70 mr-1 font-semibold">Canvas Palette:</span>
-              <span class="w-5 h-5 rounded-full bg-[#0F5C4D] border-2 border-parchment"></span>
-              <span class="w-5 h-5 rounded-full bg-[#D99B26] border-2 border-parchment"></span>
-              <span class="w-5 h-5 rounded-full bg-[#B83B2A] border-2 border-parchment"></span>
-              <span class="w-5 h-5 rounded-full bg-[#16325C] border-2 border-parchment"></span>
-              <span class="w-5 h-5 rounded-full bg-[#E88AA5] border-2 border-parchment"></span>
+              <button type="button" class="palette-swatch w-5 h-5 rounded-full bg-[#0F5C4D] border-2 border-parchment" data-color="#34D399" data-name="Emerald Green" aria-label="Emerald Green"></button>
+              <button type="button" class="palette-swatch w-5 h-5 rounded-full bg-[#D99B26] border-2 border-parchment is-selected" data-color="#D99B26" data-name="Ochre Gold" aria-label="Ochre Gold"></button>
+              <button type="button" class="palette-swatch w-5 h-5 rounded-full bg-[#B83B2A] border-2 border-parchment" data-color="#F87171" data-name="Vermilion Red" aria-label="Vermilion Red"></button>
+              <button type="button" class="palette-swatch w-5 h-5 rounded-full bg-[#16325C] border-2 border-parchment" data-color="#60A5FA" data-name="Royal Blue" aria-label="Royal Blue"></button>
+              <button type="button" class="palette-swatch w-5 h-5 rounded-full bg-[#E88AA5] border-2 border-parchment" data-color="#F472B6" data-name="Lotus Pink" aria-label="Lotus Pink"></button>
+              <span id="paletteActiveLabel" class="text-[11px] text-parchment/75 font-medium ml-1">Tap a color</span>
             </div>
 
             <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-3">
@@ -270,22 +302,22 @@
 
         <!-- Quick Stats -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5 mt-12 pt-8 border-t border-parchment/20">
-          <div class="bg-parchment/10 backdrop-blur-sm rounded-2xl px-4 py-3.5 text-center border-2 border-parchment/30">
-            <div class="font-serif-display text-2xl sm:text-3xl font-bold text-ochre">21+</div>
+          <button type="button" class="stat-card w-full bg-parchment/10 backdrop-blur-sm rounded-2xl px-4 py-3.5 text-center border-2 border-parchment/30">
+            <div class="stat-num font-serif-display text-2xl sm:text-3xl font-bold">21+</div>
             <div class="text-xs text-parchment/90 mt-0.5 font-medium">Solo Exhibitions</div>
-          </div>
-          <div class="bg-parchment/10 backdrop-blur-sm rounded-2xl px-4 py-3.5 text-center border-2 border-parchment/30">
-            <div class="font-serif-display text-2xl sm:text-3xl font-bold text-ochre">200+</div>
+          </button>
+          <button type="button" class="stat-card w-full bg-parchment/10 backdrop-blur-sm rounded-2xl px-4 py-3.5 text-center border-2 border-parchment/30">
+            <div class="stat-num font-serif-display text-2xl sm:text-3xl font-bold">200+</div>
             <div class="text-xs text-parchment/90 mt-0.5 font-medium">Group Exhibitions</div>
-          </div>
-          <div class="bg-parchment/10 backdrop-blur-sm rounded-2xl px-4 py-3.5 text-center border-2 border-parchment/30">
-            <div class="font-serif-display text-2xl sm:text-3xl font-bold text-ochre">19+</div>
+          </button>
+          <button type="button" class="stat-card w-full bg-parchment/10 backdrop-blur-sm rounded-2xl px-4 py-3.5 text-center border-2 border-parchment/30">
+            <div class="stat-num font-serif-display text-2xl sm:text-3xl font-bold">19+</div>
             <div class="text-xs text-parchment/90 mt-0.5 font-medium">Workshops &amp; Camps</div>
-          </div>
-          <div class="bg-parchment/10 backdrop-blur-sm rounded-2xl px-4 py-3.5 text-center border-2 border-parchment/30">
-            <div class="font-serif-display text-2xl sm:text-3xl font-bold text-ochre">25</div>
+          </button>
+          <button type="button" class="stat-card w-full bg-parchment/10 backdrop-blur-sm rounded-2xl px-4 py-3.5 text-center border-2 border-parchment/30">
+            <div class="stat-num font-serif-display text-2xl sm:text-3xl font-bold">25</div>
             <div class="text-xs text-parchment/90 mt-0.5 font-medium">Featured Works</div>
-          </div>
+          </button>
         </div>
       </div>
     </section>
@@ -990,6 +1022,27 @@
       renderGallery();
       renderCV();
       populateInquiryDropdown();
+
+      const paletteLabel = document.getElementById('paletteActiveLabel');
+      const swatches = document.querySelectorAll('.palette-swatch');
+      swatches.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const color = btn.dataset.color;
+          const name = btn.dataset.name;
+          if (color) document.documentElement.style.setProperty('--palette-accent', color);
+          swatches.forEach(s => s.classList.remove('is-selected'));
+          btn.classList.add('is-selected');
+          if (paletteLabel && name) paletteLabel.textContent = name;
+        });
+      });
+
+      document.querySelectorAll('.stat-card').forEach(card => {
+        card.addEventListener('click', () => {
+          card.classList.remove('is-popped');
+          void card.offsetWidth;
+          card.classList.add('is-popped');
+        });
+      });
 
       if (window.lucide) lucide.createIcons();
 
