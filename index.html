@@ -167,7 +167,9 @@
     .stat-card.is-popped { animation: statPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1); }
     @keyframes statPop { 0% { transform: scale(1); } 40% { transform: translateY(-10px) scale(1.1); } 72% { transform: translateY(-2px) scale(0.98); } 100% { transform: translateY(-6px) scale(1.045); } }
     .stat-card .stat-num { color: var(--palette-accent, #D99B26); transition: color 0.35s ease; }
-
+    #gallery { overflow-x: clip; }
+    .scroll-slide-left, .scroll-slide-right { will-change: transform, opacity; transition: transform 0.08s linear, opacity 0.08s linear; }
+    
     .modal-backdrop {
       background: rgba(14, 18, 22, 0.93);
       backdrop-filter: blur(8px);
@@ -399,12 +401,12 @@
     <section id="gallery" class="py-12 sm:py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
-          <div>
+          <div id="galleryHeaderLeft" class="scroll-slide-left">
             <span class="inline-block px-3 py-1 rounded-full bg-vermilion/10 text-vermilion border border-vermilion/40 text-[11px] font-bold uppercase tracking-[0.18em] mb-2">Identified Catalog · 25 Works</span>
             <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-ink">Gallery Collection</h2>
             <p class="text-sm text-muted mt-1.5">Every painting below includes its official title, medium, size, theme, and artistic style directly from the canvas.</p>
           </div>
-          <div id="galleryCountBadge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-art text-parchment border-2 border-ink text-xs font-bold self-start md:self-auto shadow-[2px_2px_0px_#1A1614]">
+          <div id="galleryCountBadge" class="scroll-slide-right inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-art text-parchment border-2 border-ink text-xs font-bold self-start md:self-auto shadow-[2px_2px_0px_#1A1614]">
             Showing 25 of 25 works
           </div>
         </div>
@@ -1044,7 +1046,7 @@
         });
       });
 
-      if (window.lucide) lucide.createIcons();
+      /* Scroll-linked entrance for Gallery Collection header */ const gLeft = document.getElementById('galleryHeaderLeft'); const gRight = document.getElementById('galleryCountBadge'); let gTicking = false; function updateGalleryScrollAnim() { gTicking = false; const gallerySection = document.getElementById('gallery'); if (!gallerySection || !gLeft) return; const rect = gallerySection.getBoundingClientRect(); const vh = window.innerHeight || document.documentElement.clientHeight; const raw = (vh * 0.95 - rect.top) / (vh * 0.53); const p = Math.max(0, Math.min(1, raw)); const eased = 1 - Math.pow(1 - p, 3); gLeft.style.opacity = String(eased); gLeft.style.transform = `translate3d(${(1 - eased) * -120}px, 0, 0)`; if (gRight) { gRight.style.opacity = String(eased); gRight.style.transform = `translate3d(${(1 - eased) * 70}px, 0, 0)`; } } window.addEventListener('scroll', () => { if (!gTicking) { gTicking = true; requestAnimationFrame(updateGalleryScrollAnim); } }, { passive: true }); window.addEventListener('resize', updateGalleryScrollAnim, { passive: true }); updateGalleryScrollAnim(); if (window.lucide) lucide.createIcons();
 
       // Mobile menu
       const mobileMenuBtn = document.getElementById('mobileMenuBtn');
